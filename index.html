@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحّال | RAHHAL</title>
+<meta name="claude:search" content="رحّال أطلس ثلاثي الأبعاد تفاعلي لطلبة المنهاج الفلسطيني من الصف السابع حتى التوجيهي: خرائط تضاريس حقيقية لفلسطين والوطن العربي والعالم، وتجارب حية عن القارات ودورة الماء والبيئات والمقطع التضاريسي والليل والنهار والبراكين والكنتور والمطر التضاريسي. يعرض الخرائط مجسمات بارزة يمكن تدويرها وإمالتها وتثبيتها على الحائط بالواقع المعزز. Interactive 3D atlas, relief maps and geography simulations in Arabic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage" aria-label="المشهد ثلاثي الأبعاد"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="bar">
+  <a id="brand" href="#home" aria-label="رحّال — الصفحة الأولى"><b>رحّال</b><span>RAHHAL</span></a>
+  <nav id="maps" aria-label="الخرائط">
+    <a href="#map-pal" data-map="pal"><span class="w">خريطة&nbsp;</span>فلسطين</a>
+    <a href="#map-arab" data-map="arab"><span class="w">خريطة&nbsp;</span>الوطن العربي</a>
+    <a href="#map-world" data-map="world"><span class="w">خريطة&nbsp;</span>العالم</a>
+  </nav>
+  <button id="gradeBtn" type="button" aria-haspopup="true">الصف</button>
+</header>
+
+<section id="splash" class="screen">
+  <div class="splashInner">
+    <h1>رحّال<small>RAHHAL</small></h1>
+    <p class="lead">أطلس حيّ تستكشف فيه تضاريس فلسطين والوطن العربي والعالم: تمسك الأرض، تديرها، تنزل إلى داخلها.</p>
+    <p class="pick">اختر صفّك لتبدأ رحلاتك</p>
+    <div id="grades" class="grades" role="list"></div>
+  </div>
+  <p class="dataNote">بيانات الارتفاع: Terrain Tiles (SRTM، GMTED2010، ETOPO1) · الحدود: Natural Earth بحدود فلسطين التاريخية كما في خرائط المنهاج</p>
+</section>
+
+<section id="journeys" class="screen" hidden>
+  <div class="jHead">
+    <h2 id="jTitle"></h2>
+    <p id="jSub"></p>
+  </div>
+  <div id="jList" class="jList"></div>
+</section>
+
+<div id="hud" hidden>
+  <div id="expHead">
+    <button id="backBtn" type="button" class="ghost" aria-label="رجوع">رجوع</button>
+    <div><h2 id="expTitle"></h2><p id="expSub"></p></div>
+    <button id="srcBtn" type="button" class="ghost">المصدر</button>
+  </div>
+  <div id="panel" class="panel"></div>
+  <div id="compass" title="اتجاه الشمال"><i>ش</i><svg viewBox="0 0 40 40"><path d="M20 3 26 20 20 17 14 20Z" fill="#ff6b5a"/><path d="M20 37 26 20 20 23 14 20Z" fill="#f3ead7"/></svg></div>
+  <div id="legend" class="legend" hidden></div>
+</div>
+
+<div id="hint" role="status" aria-live="polite" hidden><span id="hintText"></span><button id="hintOff" type="button" class="link">إخفاء التلميحات</button></div>
+
+<dialog id="srcDlg"><div id="srcBody"></div><form method="dialog"><button class="btn">إغلاق</button></form></dialog>
+
+<dialog id="gradeDlg"><h3>اختر الصف</h3><div id="gradeList" class="grades"></div><form method="dialog"><button class="btn ghost">إغلاق</button></form></dialog>
+
+<section id="ar" hidden>
+  <div id="arTop">
+    <button id="arClose" type="button" class="ghost">إغلاق</button>
+    <h2>أطلس على حائطك</h2>
+    <div id="arMaps" class="seg"></div>
+  </div>
+  <div id="arStage"></div>
+  <div id="arInfo"></div>
+</section>
+
+<div id="loading"><div><b>رحّال</b><span id="loadMsg">يجهّز الأطلس…</span><i id="loadBar"></i></div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

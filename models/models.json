@@ -1,0 +1,17 @@
+{
+ "pal": {
+  "widthM": 0.26,
+  "heightM": 0.686,
+  "exag": 12
+ },
+ "arab": {
+  "widthM": 1,
+  "heightM": 0.567,
+  "exag": 40
+ },
+ "world": {
+  "widthM": 1.2,
+  "heightM": 0.567,
+  "exag": 60
+ }
+}
